@@ -1,0 +1,102 @@
+# SafeANC Configuration File
+# All hyperparameters, paths, and settings in one place
+
+# Data Configuration
+data:
+  sample_rate: 16000                    # Audio sample rate (Hz)
+  duration: 4.0                         # Audio clip duration (seconds)
+  n_mels: 128                           # Number of mel frequency bins
+  n_fft: 512                            # FFT window size
+  hop_length: 256                       # Number of samples between frames
+  f_min: 0                              # Minimum frequency (Hz)
+  f_max: 8000                           # Maximum frequency (Hz)
+  
+  # Data paths
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  labels_file: "data/processed/metadata.csv"
+
+# Siren Detector Model Configuration
+siren_detector:
+  input_channels: 1                     # Input channels (1 for mel-spec)
+  num_classes: 4                        # Number of output classes
+  dropout_rate: 0.3                     # Dropout rate for regularization
+  
+  # Training
+  learning_rate: 0.001
+  batch_size: 32
+  epochs: 50
+  optimizer: "adam"
+  loss_function: "cross_entropy"
+  
+  # Model checkpoint
+  model_path: "models/siren_detector.pth"
+  checkpoint_dir: "models/checkpoints"
+
+# ANC Engine Model Configuration
+anc_engine:
+  input_bins: 64                        # Input frequency bins
+  lstm_units: 64                        # LSTM hidden units
+  bidirectional: true                   # Use bidirectional LSTM
+  attention_heads: 4                    # Number of attention heads
+  output_size: 256                      # Output filter coefficient size
+  dropout_rate: 0.2                     # Dropout rate
+  
+  # Training
+  learning_rate: 0.001
+  batch_size: 32
+  epochs: 50
+  optimizer: "adam"
+  loss_function: "mse"
+  
+  # Model checkpoint
+  model_path: "models/anc_engine.pth"
+  checkpoint_dir: "models/checkpoints"
+
+# Inference Configuration
+inference:
+  device: "cpu"                         # "cpu" or "cuda"
+  siren_threshold: 0.70                 # Confidence threshold for siren detection
+  hysteresis: 0.10                      # Hysteresis band for state changes
+  anti_noise_strength: 0.8              # Strength of ANC application
+  
+  # Smoothing
+  confidence_smooth_alpha: 0.7          # Exponential smoothing factor
+
+# Training Configuration
+training:
+  validation_split: 0.2                 # Fraction of data for validation
+  test_split: 0.1                       # Fraction of data for testing
+  random_seed: 42
+  num_workers: 4                        # DataLoader workers
+  pin_memory: true                      # Pin memory for GPU
+  
+  # Logging
+  log_dir: "results/logs"
+  save_interval: 10                     # Save checkpoint every N epochs
+  log_interval: 100                     # Log metrics every N batches
+
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1_score
+  results_dir: "results/reports"
+  plot_dir: "results/figures"
+
+# Deployment Configuration
+deployment:
+  quantization: false                   # Quantize model for edge devices
+  optimization_level: 0                 # ONNX optimization level
+  target_devices:
+    - "cpu"
+    - "gpu"
+    - "raspberry_pi"
+  
+  # Raspberry Pi specific
+  raspberry_pi:
+    max_memory_mb: 512
+    num_threads: 2
+    quantize_int8: true

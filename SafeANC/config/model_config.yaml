@@ -1,0 +1,18 @@
+# Model architecture configurations
+
+siren_detector:
+  num_classes: 4  # none, ambulance, firetruck, police
+  input_channels: 1
+  conv_channels: [32, 64, 128]
+  fc_hidden: 128
+  dropout: 0.5
+
+anc_engine:
+  input_size: 128
+  hidden_size: 256
+  num_layers: 2
+  bidirectional: True
+
+
+
+

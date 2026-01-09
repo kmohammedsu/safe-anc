@@ -1,0 +1,21 @@
+# Inference configuration for real-time processing
+
+detector:
+  model_path: "models/siren_detector_v1.pth"
+  threshold: 0.7
+  window_size: 2048  # samples
+  hop_size: 1024  # samples
+
+anc:
+  model_path: "models/anc_engine_v1.pth"
+  buffer_size: 1024
+  latency_target_ms: 10
+
+edge:
+  device: "cpu"
+  optimize_for_mobile: true
+  quantization: true
+
+
+
+
